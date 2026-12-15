@@ -406,11 +406,15 @@ The following arguments are supported:
 
   * ~> Note: `FTCATEGORY_ALL_OUTBOUND` file type cannot be used alongside any other file type.
 
-* `cloud_applications` - (Optional) The list of cloud applications to which the DLP policy rule must be applied. For the complete list of supported file types refer to the  [ZIA API documentation](https://help.zscaler.com/zia/data-loss-prevention#/webDlpRules-post). To retrieve the list of cloud applications, use the data source: `zia_cloud_applications`
+* `cloud_applications` - (List of String) The list of cloud applications to which the DLP policy rule must be applied. For the complete list of supported file types refer to the  [ZIA API documentation](https://help.zscaler.com/zia/data-loss-prevention#/webDlpRules-post). To retrieve the list of cloud applications, use the data source: `zia_cloud_applications`
 
 * `severity` - (Optional) Indicates the severity selected for the DLP rule violation: Returned values are:  `RULE_SEVERITY_HIGH`, `RULE_SEVERITY_MEDIUM`, `RULE_SEVERITY_LOW`, `RULE_SEVERITY_INFO`
 
-* `user_risk_score_levels` (Optional) - Indicates the user risk score level selected for the DLP rule violation: Returned values are: `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`
+* `user_risk_score_levels` (List of String) - Indicates the user risk score level selected for the DLP rule violation: Returned values are: `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`
+
+* `dlp_content_locations_scopes` (List of String) - Specifies one or more content locations from the available values as a match criteria for the rule to target specific sections of a file or transaction. Matches against file metadata, actual file content (not including metadata), file name, and HTTP request body are supported. Matches vary depending on the content locations selected.
+**Note**: This rule criteria is not applicable to DLP rules without content inspection.
+Possible values: `HTTP_BODY`, `FILE_CONTENT`, `DOCUMENT_PROPERTIES`, `FILENAME`
 
 * `parent_rule` (Optional) - The unique identifier of the parent rule under which an exception (sub-) rule is added. Use the parent resource’s `rule_id` (integer). The rule rank must be set to `0`.
 

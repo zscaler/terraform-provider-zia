@@ -298,6 +298,21 @@ func dataSourceDlpWebRules() *schema.Resource {
 				Elem:        &schema.Schema{Type: schema.TypeString},
 				Description: "The list of exception rules added to a parent rule",
 			},
+			"user_risk_score_levels": {
+				Type:        schema.TypeSet,
+				Computed:    true,
+				Elem:        &schema.Schema{Type: schema.TypeString},
+				Description: "The user risk score levels to which the DLP policy rule must be applied. Returned values: `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`.",
+			},
+			"dlp_content_locations_scopes": {
+				Type:     schema.TypeSet,
+				Computed: true,
+				Elem:     &schema.Schema{Type: schema.TypeString},
+				Description: `"Specifies one or more content locations from the available values as a match criteria for the rule to target specific sections of a file or transaction.
+				Matches against file metadata, actual file content (not including metadata), file name, and HTTP request body are supported. Matches vary depending on the content locations selected.
+				Note: This rule criteria is not applicable to DLP rules without content inspection.
+				Possible values: [ANY, HTTP_BODY, FILE_CONTENT, DOCUMENT_PROPERTIES, FILENAME]"`,
+			},
 			"time_windows": {
 				Type:        schema.TypeList,
 				Computed:    true,
@@ -682,6 +697,8 @@ func dataSourceDlpWebRulesRead(ctx context.Context, d *schema.ResourceData, meta
 		_ = d.Set("zscaler_incident_receiver", resp.ZscalerIncidentReceiver)
 		_ = d.Set("zcc_notifications_enabled", resp.ZCCNotificationsEnabled)
 		_ = d.Set("dlp_download_scan_enabled", resp.DLPDownloadScanEnabled)
+		_ = d.Set("dlp_content_locations_scopes", resp.DlpContentLocationsScopes)
+		_ = d.Set("user_risk_score_levels", resp.UserRiskScoreLevels)
 
 		// Flatten sub_rules
 		subRuleIDs := make([]interface{}, len(resp.SubRules))

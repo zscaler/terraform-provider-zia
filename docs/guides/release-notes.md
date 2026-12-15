@@ -12,9 +12,20 @@ description: |-
 Track all ZIA Terraform provider's releases. New resources, features, and bug fixes will be tracked here.
 
 ---
-``Last updated: v4.8.20``
+``Last updated: v4.8.21``
 
 ---
+
+## 4.8.21 (December 14, 2026)
+
+### Notes
+
+- Supported Terraform version: **v1.x**
+
+### Enhancements
+
+- [PR #627](https://github.com/zscaler/terraform-provider-zia/pull/627) - Added new attribiute `dlp_content_locations_scopes` to resource and datasource `zia_dlp_web_rules`. The attribute specifies one or more content locations from the available values as a match criteria for the rule to target specific sections of a file or transaction. Matches against file metadata, actual file content (not including metadata), file name, and HTTP request body are supported. Matches vary depending on the content locations selected. Possible values: `HTTP_BODY`, `FILE_CONTENT`, `DOCUMENT_PROPERTIES`, `FILENAME`
+**Note**: This rule criteria is not applicable to DLP rules without content inspection.
 
 ## 4.8.20 (November 23, 2026)
 

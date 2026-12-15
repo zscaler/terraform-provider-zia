@@ -248,7 +248,6 @@ Supported values: `OPTIONS`, `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `TRACE`, `C
 
 * `cipa_rule` - (Optional) If set to true, the CIPA Compliance rule is enabled
 
-
 * `source_countries`** - (List of String) Identify destinations based on the location of a server. Provide a 2 letter [ISO3166 Alpha2 Country code](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes). i.e ``"US"``, ``"CA"``
 
 * `locations` - (List of Object) The locations to which the Firewall Filtering policy rule applies
