@@ -12,9 +12,19 @@ description: |-
 Track all ZIA Terraform provider's releases. New resources, features, and bug fixes will be tracked here.
 
 ---
-``Last updated: v4.8.21``
+``Last updated: v4.8.22``
 
 ---
+
+## 4.8.22 (December 22, 2026)
+
+### Notes
+
+- Supported Terraform version: **v1.x**
+
+### Enhancements
+
+- [PR #628](https://github.com/zscaler/terraform-provider-zia/pull/628) - Upgraded to [Zscaler-SDK-GO v3.8.67](https://github.com/zscaler/zscaler-sdk-go/releases/tag/v3.8.67)
 
 ## 4.8.21 (December 14, 2026)
 
