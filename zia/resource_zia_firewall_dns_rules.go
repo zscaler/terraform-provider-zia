@@ -787,6 +787,7 @@ func expandFirewallDNSRules(d *schema.ResourceData) firewalldnscontrolpolicies.F
 		State:                        d.Get("state").(string),
 		BlockResponseCode:            d.Get("block_response_code").(string),
 		RedirectIP:                   d.Get("redirect_ip").(string),
+		CapturePCAP:                  d.Get("capture_pcap").(bool),
 		DefaultRule:                  d.Get("default_rule").(bool),
 		Predefined:                   d.Get("predefined").(bool),
 		IsWebEUNEnabled:              d.Get("is_web_eun_enabled").(bool),
