@@ -371,6 +371,7 @@ func resourceFirewallIPSRulesRead(ctx context.Context, d *schema.ResourceData, m
 	_ = d.Set("order", resp.Order)
 	_ = d.Set("rank", resp.Rank)
 	_ = d.Set("enable_full_logging", resp.EnableFullLogging)
+	_ = d.Set("capture_pcap", resp.CapturePCAP)
 	_ = d.Set("action", resp.Action)
 	_ = d.Set("state", resp.State)
 	_ = d.Set("description", resp.Description)
@@ -634,6 +635,7 @@ func expandFirewallIPSRules(d *schema.ResourceData) ips_policies.FirewallIPSRule
 		DestCountries:     processedDestCountries,
 		SourceCountries:   processedSourceCountries,
 		EnableFullLogging: d.Get("enable_full_logging").(bool),
+		CapturePCAP:       d.Get("capture_pcap").(bool),
 		DefaultRule:       d.Get("default_rule").(bool),
 		Predefined:        d.Get("predefined").(bool),
 		IsEUNEnabled:      d.Get("is_eun_enabled").(bool),
