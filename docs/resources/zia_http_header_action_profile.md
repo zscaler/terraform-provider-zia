@@ -53,7 +53,7 @@ The following arguments are supported:
 * `profile_ready_for_use` - (Boolean) Indicates whether the HTTP header action profile is ready for use.
 * `http_header_action_profile_keys` - (Block List) The list of header key/value pairs applied by the action profile.
   * `key` - (Required, String) The header key.
-  * `value` - (Required, String) The header value.
+  * `value` - (Required, String, Sensitive) The header value. Terraform hides it in plan output, but stores it in plain text in the state.
 
 ## Import
 
