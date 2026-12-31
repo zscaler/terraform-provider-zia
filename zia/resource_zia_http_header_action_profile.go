@@ -94,6 +94,7 @@ func resourceHttpHeaderActionProfile() *schema.Resource {
 						"value": {
 							Type:        schema.TypeString,
 							Required:    true,
+							Sensitive:   true,
 							Description: "The header value.",
 						},
 					},

@@ -65,6 +65,7 @@ func dataSourceHttpHeaderActionProfile() *schema.Resource {
 						"value": {
 							Type:        schema.TypeString,
 							Computed:    true,
+							Sensitive:   true,
 							Description: "The header value.",
 						},
 					},
